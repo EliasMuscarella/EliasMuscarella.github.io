@@ -5,7 +5,7 @@
     hackathons, and side projects. Click on any of them to learn more.
   </p>
 
-  <div class="mx-auto mt-6 grid w-[70%] max-w-6xl grid-cols-3 items-start gap-8 pb-10">
+  <div class="mx-auto mt-6 grid w-[70%] max-w-6xl grid-cols-3 gap-8 pb-10">
     @for (project of projects; track project.id) {
       <div
         class="border-card-border shadow-card-border flex flex-col overflow-hidden rounded-lg border-3 hover:-translate-y-1 hover:shadow-md"
@@ -17,29 +17,39 @@
           </div>
         </div>
 
-        <div class="bg-surface p-3">
-          <p class="text-fg">{{ project.date }}</p>
-          <p class="text-muted pt-1">{{ project.description }}</p>
-          <ul class="flex flex-wrap gap-2 pt-2">
-            @for (skill of project.technologies; track skill) {
-              <li
-                class="text-card-border border-card-border bg-card-transparent rounded-lg border-2 p-1 font-bold"
-              >
-                {{ skill }}
-              </li>
-            }
-          </ul>
-          <div class="inline-flex pt-4">
-            <a
-              href="{{ project.github }}"
-              class="text-muted border-b-muted inline-flex items-baseline gap-2 border-b"
-              target="_blank"
-            >
-              <span>GitHub</span>
-              <svg class="text-muted inline h-4 w-4" viewBox="0 0 24 24" aria-label="github">
-                <use href="/icons.svg#link"></use>
+        <div class="bg-surface flex h-full flex-col p-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <svg class="text-fg h-4 w-4" viewBox="0 0 24 24" aria-label="github">
+                <use href="/icons.svg#calendar"></use>
               </svg>
-            </a>
+              <p class="text-fg">{{ project.date }}</p>
+            </div>
+            <p class="text-muted pt-1">{{ project.description }}</p>
+          </div>
+
+          <div class="mt-auto">
+            <ul class="flex flex-wrap gap-2 pt-4">
+              @for (skill of project.technologies; track skill) {
+                <li
+                  class="text-card-border border-card-border bg-card-transparent rounded-lg border-2 p-1 font-bold"
+                >
+                  {{ skill }}
+                </li>
+              }
+            </ul>
+            <div class="inline-flex pt-4">
+              <a
+                href="{{ project.github }}"
+                class="text-muted border-b-muted inline-flex items-center gap-2 border-b"
+                target="_blank"
+              >
+                <span>GitHub</span>
+                <svg class="text-muted inline h-4 w-4" viewBox="0 0 24 24" aria-label="github">
+                  <use href="/icons.svg#link"></use>
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>

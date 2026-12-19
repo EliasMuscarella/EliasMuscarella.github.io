@@ -1,0 +1,56 @@
+name: Deploy Angular Portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Lets you trigger a deploy manually from the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Angular app
+        # If deploying to <username>.github.io/<repo-name>/, keep the --base-href flag.
+        # If using a custom domain OR a repo literally named <username>.github.io, change it to --base-href /
+        run: npx ng build --configuration production --base-href /
+
+      - name: Fix SPA routing for GitHub Pages
+        # Replace <your-project-name> with the folder name inside dist/ (check angular.json -> outputPath)
+        run: cp dist/personal-portfolio/browser/index.html dist/personal-portfolio/browser/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/<your-project-name>/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
