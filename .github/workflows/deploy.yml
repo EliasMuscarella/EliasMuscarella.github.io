@@ -31,18 +31,15 @@ jobs:
         run: npm ci
 
       - name: Build Angular app
-        # If deploying to <username>.github.io/<repo-name>/, keep the --base-href flag.
-        # If using a custom domain OR a repo literally named <username>.github.io, change it to --base-href /
         run: npx ng build --configuration production --base-href /
 
       - name: Fix SPA routing for GitHub Pages
-        # Replace <your-project-name> with the folder name inside dist/ (check angular.json -> outputPath)
         run: cp dist/personal-portfolio/browser/index.html dist/personal-portfolio/browser/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/<your-project-name>/browser
+          path: dist/personal-portfolio/browser
 
   deploy:
     needs: build
