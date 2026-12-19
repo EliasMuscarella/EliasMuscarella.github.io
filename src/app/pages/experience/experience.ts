@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { content } from './content';
 
 @Component({
   imports: [],
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './experience.css',
   templateUrl: './experience.html',
 })
-export class Experience {}
+export class Experience {
+  experienceData = content;
+}

@@ -11,7 +11,7 @@
 
     <div class="flex justify-end pr-2">
       @for (item of navSocials; track item.link) {
-        <a class="mx-1.5" [href]="item.link" target="_blank">
+        <a class="hover:bg-surface mx-1.5 rounded-xl p-1" [href]="item.link" target="_blank">
           <svg class="text-fg inline h-10 w-10" viewBox="0 0 24 24" [attr.aria-label]="item.label">
             <use [attr.href]="'/icons.svg#' + item.logo"></use>
           </svg>

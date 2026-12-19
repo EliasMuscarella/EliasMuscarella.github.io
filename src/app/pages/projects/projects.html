@@ -1,1 +1,48 @@
-<p>projects works!</p>
+<div class="bg-bg-alt min-h-[90dvh]">
+  <h1 class="text-fg py-6 text-center text-4xl font-bold">Projects</h1>
+  <p class="text-muted mx-auto max-w-4xl text-center text-xl font-medium">
+    Here is a collection of my personal project. These projects originate from class projects,
+    hackathons, and side projects. Click on any of them to learn more.
+  </p>
+
+  <div class="mx-auto mt-6 grid w-[70%] max-w-6xl grid-cols-3 items-start gap-8 pb-10">
+    @for (project of projects; track project.id) {
+      <div
+        class="border-card-border shadow-card-border flex flex-col overflow-hidden rounded-lg border-3 hover:-translate-y-1 hover:shadow-md"
+      >
+        <div class="relative">
+          <img class="" src="{{ project.picture }}" />
+          <div class="text-fg bg-bg-transparent absolute bottom-0 left-0 m-1 rounded-md p-2">
+            <h3 class="text-fg font-bold">{{ project.title }}</h3>
+          </div>
+        </div>
+
+        <div class="bg-surface p-3">
+          <p class="text-fg">{{ project.date }}</p>
+          <p class="text-muted pt-1">{{ project.description }}</p>
+          <ul class="flex flex-wrap gap-2 pt-2">
+            @for (skill of project.technologies; track skill) {
+              <li
+                class="text-card-border border-card-border bg-card-transparent rounded-lg border-2 p-1 font-bold"
+              >
+                {{ skill }}
+              </li>
+            }
+          </ul>
+          <div class="inline-flex pt-4">
+            <a
+              href="{{ project.github }}"
+              class="text-muted border-b-muted inline-flex items-baseline gap-2 border-b"
+              target="_blank"
+            >
+              <span>GitHub</span>
+              <svg class="text-muted inline h-4 w-4" viewBox="0 0 24 24" aria-label="github">
+                <use href="/icons.svg#link"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

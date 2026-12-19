@@ -9,6 +9,8 @@
   --color-bg-alt: #0e1319; /* alternate sections */
   --color-strip: #0d1218; /* ticker tape */
   --color-surface: #11161d; /* cards, panels */
+  --color-green-hover: #33ffad; /* hover for green buttons */
+  --color-bg-transparent: #4e4e4ef6; /* Transparent background */
 
   /* borders */
   --color-line: #1f2630;
@@ -24,6 +26,11 @@
   --color-down: #f87171; /* red: losses */
   --color-label: #f5b544; /* amber: section labels */
   --color-info: #8ab4f8; /* blue: watchlist badge */
+
+  /*Project Card Colors*/
+  --color-card-bg: #e2e61ef3;
+  --color-card-border: #e7eb1aea;
+  --color-card-transparent: #e8eb1a56;
 }
 
 * {
