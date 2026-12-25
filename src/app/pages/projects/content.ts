@@ -9,7 +9,9 @@ export const projects = [
     technologies: ['Next.js', 'Vercel', 'SEC EDGAR'],
     github: 'https://github.com/EliasMuscarella/RiskDiff',
     date: 'October 2026',
-    theme: 'Yellow',
+    parentclass: 'border-[#e7eb1aea] shadow-[#e7eb1aea]',
+    childclass: 'bg-[#11161d]',
+    skillsclass: 'border-[#e7eb1aea] text-[#e7eb1aea] bg-[#e8eb1a56]',
   },
   {
     id: 3,
@@ -20,7 +22,9 @@ export const projects = [
     technologies: ['React', 'Node', 'MongoDB', 'Alpha Vantage API', 'GitHub Actions'],
     github: 'https://github.com/KevinMuniz1/Paper-Trading-Financial-Application',
     date: 'November 2025',
-    theme: 'Purple',
+    parentclass: 'border-[#41d83cda] shadow-[#9817b9dc]',
+    childclass: 'bg-[#7d009cda]',
+    skillsclass: 'border-[#9817b9dc] text-[#9817b9dc] bg-[#9817b973]',
   },
   {
     id: 2,
@@ -30,7 +34,9 @@ export const projects = [
     technologies: ['Java', 'Data Structures'],
     github: 'https://github.com/EliasMuscarella/RiskDiff',
     date: 'October 2025',
-    theme: 'Green',
+    parentclass: 'Yellow',
+    childclass: '',
+    skillsclass: '',
   },
   {
     id: 1,
@@ -40,6 +46,8 @@ export const projects = [
     technologies: ['JavaScript', 'PHP', 'MYSQL', 'HTML/CSS'],
     github: 'https://github.com/jake-tattersall/poosd-project-1-team-16',
     date: 'September 2025',
-    theme: 'Beach',
+    parentclass: 'Yellow',
+    childclass: '',
+    skillsclass: '',
   },
 ];

@@ -1,1 +1,36 @@
-<p>skills works!</p>
+<div class="bg-bg-alt min-h-[90dvh] pt-8">
+  <div class="bg-fg border-muted mx-auto flex w-[70%] max-w-5xl flex-col border-2 p-2 font-mono">
+    <div>
+      <span class="pr-2 text-blue-600">SELECT</span>
+      <span>id, skill, skill_level</span>
+    </div>
+    <div>
+      <span class="pr-2 text-blue-600">FROM</span>
+      <span>skills</span>
+    </div>
+    <div>
+      <span class="pr-2 text-blue-600">ORDER BY</span>
+      <span>proficiency</span>
+      <span class="pl-2 text-blue-600">DESC</span>
+    </div>
+    <div>
+      <span class="pr-2 text-blue-600">LIMIT</span>
+      <span>10</span>
+    </div>
+    <button
+      class="mt-4 w-fit rounded-lg bg-green-500 p-3 text-gray-300 hover:cursor-pointer hover:bg-green-600"
+      (click)="setquery()"
+    >
+      Execute Query
+    </button>
+  </div>
+
+  <div class="mx-auto mt-8 w-[70%] max-w-5xl">
+    @if (queryran) {
+      <table>
+        <th>NONONONOONONONO</th>
+        <td></td>
+      </table>
+    }
+  </div>
+</div>

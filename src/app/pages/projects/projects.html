@@ -8,7 +8,8 @@
   <div class="mx-auto mt-6 grid w-[70%] max-w-6xl grid-cols-3 gap-8 pb-10">
     @for (project of projects; track project.id) {
       <div
-        class="border-card-border shadow-card-border flex flex-col overflow-hidden rounded-lg border-3 hover:-translate-y-1 hover:shadow-md"
+        class="flex flex-col overflow-hidden rounded-lg border-3 hover:-translate-y-1 hover:cursor-pointer hover:shadow-md"
+        [class]="project.parentclass"
       >
         <div class="relative">
           <img class="" src="{{ project.picture }}" />
@@ -17,7 +18,7 @@
           </div>
         </div>
 
-        <div class="bg-surface flex h-full flex-col p-3">
+        <div class="flex h-full flex-col p-3" [class]="project.childclass">
           <div>
             <div class="flex items-center gap-2">
               <svg class="text-fg h-4 w-4" viewBox="0 0 24 24" aria-label="github">
@@ -31,9 +32,7 @@
           <div class="mt-auto">
             <ul class="flex flex-wrap gap-2 pt-4">
               @for (skill of project.technologies; track skill) {
-                <li
-                  class="text-card-border border-card-border bg-card-transparent rounded-lg border-2 p-1 font-bold"
-                >
+                <li class="rounded-lg border-2 p-1 font-bold" [class]="project.skillsclass">
                   {{ skill }}
                 </li>
               }

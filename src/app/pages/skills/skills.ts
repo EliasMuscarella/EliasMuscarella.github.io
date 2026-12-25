@@ -6,4 +6,10 @@ import { Component } from '@angular/core';
   styleUrl: './skills.css',
   templateUrl: './skills.html',
 })
-export class Skills {}
+export class Skills {
+  queryran = false;
+
+  setquery() {
+    this.queryran = true;
+  }
+}
